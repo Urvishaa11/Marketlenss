@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competitor Intelligence Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <span class="icon">🎯</span>
+                    Competitor Intelligence
+                </h1>
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="clearAnalysis()">New Analysis</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel - Chat Interface -->
+            <div class="chat-panel">
+                <div class="chat-header">
+                    <h2>AI Analyst</h2>
+                    <div class="status-indicator" id="status-indicator">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Ready</span>
+                    </div>
+                </div>
+                
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message bot-message">
+                        <div class="message-content">
+                            <p>👋 I'm your competitive intelligence analyst. Paste a competitor's website URL to get started with a comprehensive business analysis.</p>
+                            <div class="example-urls">
+                                <p><strong>Try these examples:</strong></p>
+                                <button class="example-url" onclick="setExampleUrl('https://stripe.com')">stripe.com</button>
+                                <button class="example-url" onclick="setExampleUrl('https://notion.so')">notion.so</button>
+                                <button class="example-url" onclick="setExampleUrl('https://figma.com')">figma.com</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="chat-input" 
+                            placeholder="Enter competitor website URL or ask a question..."
+                            autocomplete="off"
+                        >
+                        <button id="send-button" onclick="sendMessage()">
+                            <span class="send-icon">→</span>
+                        </button>
+                    </div>
+                    <div class="input-suggestions" id="input-suggestions"></div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Analysis Dashboard -->
+            <div class="analysis-panel">
+                <div class="analysis-header">
+                    <h2>Competitive Analysis</h2>
+                    <div class="analysis-url" id="analysis-url"></div>
+                </div>
+                
+                <div class="analysis-content" id="analysis-content">
+                    <div class="empty-state">
+                        <div class="empty-icon">📊</div>
+                        <h3>Ready for Analysis</h3>
+                        <p>Enter a competitor URL in the chat to generate a comprehensive business intelligence report with:</p>
+                        <ul>
+                            <li>Company overview & positioning</li>
+                            <li>Product & pricing strategy</li>
+                            <li>SWOT analysis</li>
+                            <li>Actionable recommendations</li>
+                            <li>Strategic insights & opportunities</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>Analyzing Competitor</h3>
+            <p id="loading-text">Scraping website content...</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
